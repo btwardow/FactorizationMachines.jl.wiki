@@ -1,5 +1,11 @@
 # Getting Started
 
+To use the package
+
+```julia
+use FactorizationMachines
+```
+
 To train a factorization machine, we require two pieces of data. A sparse matrix of feature vectors `X` where the feature vectors are columns and a vector of labels `y` for the corresponding feature vectors.
 
 ```julia
