@@ -46,15 +46,15 @@ The `Evaluators` module contains two evaluation types:
 - `Evaluators.rmse` for using RMSE in evaluations
 - `Evaluators.heaviside` for using the heaviside function for evaluations
 
-### Models
-
-The `Models` module contains a single instance for model initialization:
-
-- `Models.gauss` initializes from a multivariate normal distribution
-
 ### Tasks
 
 The `Tasks` module contains two types of tasks:
 
 - `Tasks.regression` specifies a regression task
 - `Tasks.classification` specifies a classification task
+
+### Models
+
+The `Models` module contains a single instance for model initialization:
+
+- `Models.gauss` initializes from a multivariate normal distribution
