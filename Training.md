@@ -17,7 +17,7 @@ y = T[:,1]
 fm = train(X, y)
 ```
 
-## Training Options
+## Training Components
 
 The training procedure has several components that are specified as keyword arguments to the training procedure: `method`, `evaluator`, `model_params`, and `task_params`. All instances of a component are specified within their corresponding submodule: `Methods`, `Evaluators`, `Models`, and `Tasks`. Each component has a default. If no components have explicit instances specified, the base training procedure `train(X, y)` is equivalent to the following specification of component instances.
 
