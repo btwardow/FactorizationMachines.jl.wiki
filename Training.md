@@ -17,7 +17,9 @@ y = T[:,1]
 fm = train(X, y)
 ```
 
-Various options may be supplied as keyword arguments to configure components such as the `method` for learning, the `evaluator` for determining model fit, the `model_params` for model initialization, and the `task_params` for selecting a type of machine learning task. If no components are specified explicitly, defaults are implicitly assumed as follows:
+## Training Options
+
+The training procedure has several components that are specified as keyword arguments to the training procedure: `method`, `evaluator`, `model_params`, and `task_params`. All instances of a component are specified within their corresponding submodule: `Methods`, `Evaluators`, `Models`, and `Tasks`. Each component has a default. If no components have explicit instances specified, the base training procedure `train(X, y)` is equivalent to the following specification of component instances.
 
 ```julia
 fm = train(X, y,
@@ -27,9 +29,7 @@ fm = train(X, y,
         model_params = Models.gauss(k0 = true, k1 = true, num_factors = 8, mean = .0, stddev = .01)
 ```
 
-Each component has several variations in their corresponding modules: `Methods`, `Evaluators`, `Models`, and `Tasks`.
-
-## Methods
+### Methods
 
 The `Methods` module contains a single method for learning: 
 
@@ -39,22 +39,22 @@ The `Methods` module contains a single method for learning:
 fm = train(X, y, method = Methods.sgd(alpha = 0.01, num_epochs = 100)
 ```
 
-## Evaluators
+### Evaluators
 
 The `Evaluators` module contains two evaluation types:
 
 - `Evaluators.rmse` for using RMSE in evaluations
 - `Evaluators.heaviside` for using the heaviside function for evaluations
 
-## Models
+### Models
 
 The `Models` module contains a single instance for model initialization:
 
-- `Models.gauss` Factors are initialized from a multivariate normal distribution
+- `Models.gauss` initializes from a multivariate normal distribution
 
-## Tasks
+### Tasks
 
 The `Tasks` module contains two types of tasks:
 
-- `Tasks.regression` Specifies a regression task
-- `Tasks.classification` Specifies a classification task
+- `Tasks.regression` specifies a regression task
+- `Tasks.classification` specifies a classification task
